@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Cpu, Globe, Zap, Users } from "lucide-react";
+import { ArrowRight, ChevronDown, Cpu, Globe, Zap, Users, Landmark, Award } from "lucide-react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -8,6 +8,7 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { PEOPLE } from "@/lib/data";
 import { PROJECTS, getPeopleForProject } from "@/lib/projects";
+import { GRANTS } from "@/lib/grants";
 
 function HeroSection() {
   return (
@@ -321,7 +322,7 @@ function PeoplePreview() {
   const preview = PEOPLE.slice(0, 6);
 
   return (
-    <section className="py-24 bg-white">
+    <section className="py-24 bg-[#eef2f7]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -410,6 +411,107 @@ function PeoplePreview() {
   );
 }
 
+function GrantsPreview() {
+  const preview = GRANTS.slice(0, 3);
+
+  return (
+    <section className="py-24 bg-white">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="flex items-end justify-between gap-4 mb-10 flex-wrap"
+        >
+          <div>
+            <p className="text-[#2563eb] text-xs font-semibold uppercase tracking-[0.15em] mb-2">
+              Funding
+            </p>
+            <h2 className="text-3xl font-bold text-[#0f172a]">Recent Grants</h2>
+          </div>
+          <Link href="/grants">
+            <span className="inline-flex items-center gap-1.5 text-[#2563eb] text-sm font-semibold hover:underline cursor-pointer" data-testid="link-explore-grants">
+              View all grants
+              <ArrowRight className="w-4 h-4" />
+            </span>
+          </Link>
+        </motion.div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {preview.map((grant, i) => (
+            <motion.div
+              key={`${grant.title}-${i}`}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: i * 0.06 }}
+              className="min-w-0"
+            >
+              <Card
+                className="h-full w-full border-[#dbe4ee] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
+                data-testid={`home-card-grant-${i}`}
+              >
+                <CardContent className="p-5 flex flex-col gap-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <Badge
+                      variant="secondary"
+                      className="text-[11px] font-semibold bg-[#eff6ff] text-[#2563eb] border-none"
+                    >
+                      {grant.year}
+                    </Badge>
+                    {grant.role && (
+                      <span className="flex items-center gap-1 text-[#94a3b8] text-[11px] font-medium">
+                        <Award className="w-3.5 h-3.5" />
+                        {grant.role}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    {grant.program && (
+                      <p className="text-[#2563eb] text-[10px] font-semibold uppercase tracking-[0.12em]">
+                        {grant.program}
+                      </p>
+                    )}
+                    <h3 className="font-bold text-[#0f172a] text-[15px] leading-snug line-clamp-3">
+                      {grant.title}
+                    </h3>
+                  </div>
+                  {grant.funder && (
+                    <p className="flex items-start gap-1.5 text-[#64748b] text-[13px] leading-relaxed">
+                      <Landmark className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-[#94a3b8]" />
+                      <span>{grant.funder}</span>
+                    </p>
+                  )}
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
+
+        {GRANTS.length > 3 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-center mt-8"
+          >
+            <Link href="/grants">
+              <span
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white border border-[#dbe4ee] text-[#2563eb] text-sm font-semibold cursor-pointer transition-all duration-200 hover:shadow-md hover:border-[#2563eb]/30"
+                data-testid="button-explore-more-grants"
+              >
+                View {GRANTS.length - 3} more grants
+                <ArrowRight className="w-4 h-4" />
+              </span>
+            </Link>
+          </motion.div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-white">
@@ -417,6 +519,7 @@ export default function Home() {
       <HeroSection />
       <AboutSection />
       <ProjectsPreview />
+      <GrantsPreview />
       <PeoplePreview />
       <Footer />
     </div>
