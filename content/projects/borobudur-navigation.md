@@ -22,4 +22,4 @@ A machine learning component analyzes crowd density patterns to suggest optimal 
 
 ## Collaboration
 
-The project is developed in collaboration with the **Borobudur Conservation Office** and has been tested with over **500 visitors** during pilot deployments.
+The project is developed in collaboration with the **Borobudur Conservation Office**.
