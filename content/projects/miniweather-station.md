@@ -1,26 +1,53 @@
 ---
 name: MiniWeather Station
-shortDesc: A compact, low-cost, solar-powered weather monitoring node deployable at scale for hyperlocal meteorological data.
-videoUrl: https://youtu.be/uFzErZGA1pk?si=7xSytqC18rBRwjsL
-tags: [IoT, Weather, Embedded Systems]
+shortDesc: An IoT-based weather monitoring system combining local sensing, real-time visualization, and machine learning–based anomaly detection to support disaster resilience.
+videoUrl: https://youtu.be/WmDiyjTHqng
+tags: [IoT, Weather, Embedded Systems, Machine Learning]
 funder: ""
 categories: [IoT, Environmental Monitoring]
 people: [1, 7, 17, 18, 19]
 ---
 
-MiniWeather Station is an ultra-compact, solar-powered environmental monitoring device designed for mass deployment across urban and rural landscapes.
+MiniWeather Station is a solar-powered IoT weather monitoring system designed to help disaster-prone communities monitor local weather conditions and identify unusual weather patterns.
 
-Each node integrates temperature, humidity, barometric pressure, wind speed, UV index, and particulate matter sensors into a weatherproof enclosure smaller than a standard lunchbox.
+Developed by Universitas Gadjah Mada in collaboration with PT Global Data Inspirasi under the SINERGI 2026 program, the project integrates embedded sensing, cloud-based data management, and machine learning into a unified weather monitoring platform.
 
-## Connectivity
+**Project videos on YouTube:** [Year 2 (2026)](https://youtu.be/WmDiyjTHqng) · [Year 1](https://youtu.be/uFzErZGA1pk?si=7xSytqC18rBRwjsL)
 
-The nodes communicate via **LoRaWAN mesh networking**, achieving coverage up to 15 km in rural areas with minimal infrastructure.
+## Weather Sensing and Connectivity
 
-## Data Pipeline
+The ESP32-based station monitors temperature, humidity, atmospheric pressure, rainfall, wind speed and direction, light intensity, and CO₂ concentration.
 
-Data streams are processed by a cloud-based analytics pipeline that generates hyperlocal weather forecasts with **500-meter spatial resolution**.
+The station aggregates sensor readings every 60 seconds, stores them locally on a microSD card, and transmits them to [Hyperbase](/projects/hyperbase) via MQTT over Wi-Fi. If the connection drops, the station queues unsent records and retransmits them when connectivity returns.
 
-## Impact
+## Interactive Dashboard
 
-- Precision agriculture insights in Central Java
-- Air quality monitoring in Yogyakarta's urban corridors
+The [MiniWeather Dashboard](https://weather.context.my.id/) provides real-time sensor readings, historical weather charts, device locations, and weather alerts. Users can explore changes in local weather conditions across different time intervals.
+
+## Machine Learning for Weather Anomaly Detection
+
+The system uses **LSTM Autoencoder** models trained on historical weather data from BMKG stations in Yogyakarta and Sleman to identify unusual rainfall and wind patterns.
+
+After evaluating six configurations, the team selected two specialized models:
+
+- **Rainfall anomaly detection** using a 7-day observation window.
+- **Wind anomaly detection** using a 30-day observation window.
+
+The team tested both models on 44 days of on-site measurements. Further validation against independent weather event records is needed to establish alert accuracy.
+
+## Field Deployment and Research Outcomes
+
+The team installed the prototype on the rooftop of the DTNTF building at the Faculty of Engineering, Universitas Gadjah Mada.
+
+Key research outcomes include:
+
+- A calibrated weather station prototype that passed initial functional tests.
+- An interactive web-based weather monitoring dashboard.
+- A weather dataset compiled from five sources and a separate archive of 26,392 device records.
+- A preliminary **Local Weather Intelligence** business model developed with the industry partner.
+
+Further field testing is needed to evaluate sensor performance, power reliability, and data transmission under operational conditions.
+
+## Related Project
+
+[INSPIRASI Project: Disaster](/projects/inspirasi-disaster) explores how multiple sensor networks can support disaster prediction and early warning in Indonesia.
