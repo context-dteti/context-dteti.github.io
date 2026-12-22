@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import PersonName from "@/components/person-name";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { PROJECTS, getProjectBySlug, getPeopleForProject } from "@/lib/projects";
@@ -213,7 +214,7 @@ export default function ProjectDetailPage() {
                     {people.map((person, i) => (
                       <a
                         key={person.id}
-                        href={person.linkedin}
+                        href={person.linkedin || undefined}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-3 no-underline hover:bg-[#f8fafc] rounded-lg p-1 -m-1 transition-colors"
@@ -227,8 +228,8 @@ export default function ProjectDetailPage() {
                           </AvatarFallback>
                         </Avatar>
                         <div className="min-w-0">
-                          <p className="font-medium text-[#0f172a] text-sm leading-tight truncate">
-                            {person.name}
+                          <p className="font-medium text-[#0f172a] text-sm leading-tight break-words">
+                            <PersonName person={person} />
                           </p>
                           <p className="text-[#94a3b8] text-[11px] truncate">
                             {person.role}

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
+import PersonName from "@/components/person-name";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { PEOPLE } from "@/lib/data";
@@ -64,7 +65,7 @@ export default function PeoplePage() {
                   data-testid={`card-person-${person.id}`}
                 >
                   <a
-                    href={person.linkedin}
+                    href={person.linkedin || undefined}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="no-underline block h-full group"
@@ -82,7 +83,7 @@ export default function PeoplePage() {
                       {/* Info */}
                       <div className="p-3 sm:p-4">
                         <h3 className="font-bold text-[#0f172a] text-xs sm:text-sm leading-snug mb-0.5">
-                          {person.name}
+                          <PersonName person={person} />
                         </h3>
                         <p className="text-[#2563eb] text-xs font-medium">
                           {person.role}

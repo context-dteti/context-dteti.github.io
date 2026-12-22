@@ -4,6 +4,7 @@ import { ArrowRight, ChevronDown, Cpu, Globe, Zap, Users, Landmark, Award } from
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import PersonName from "@/components/person-name";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { PEOPLE } from "@/lib/data";
@@ -355,7 +356,7 @@ function PeoplePreview() {
               transition={{ duration: 0.4, delay: i * 0.06 }}
             >
               <a
-                href={person.linkedin}
+                href={person.linkedin || undefined}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="no-underline block h-full"
@@ -375,7 +376,7 @@ function PeoplePreview() {
                     </Avatar>
                     <div>
                       <p className="font-semibold text-[#0f172a] text-[13px] leading-tight">
-                        {person.name}
+                        <PersonName person={person} />
                       </p>
                       <p className="text-[#2563eb] text-[11px] font-medium mt-0.5">
                         {person.role}

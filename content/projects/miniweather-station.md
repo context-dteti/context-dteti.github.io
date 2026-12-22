@@ -5,7 +5,7 @@ videoUrl: https://youtu.be/WmDiyjTHqng
 tags: [IoT, Weather, Embedded Systems, Machine Learning]
 funder: ""
 categories: [IoT, Environmental Monitoring]
-people: [1, 7, 17, 18, 19]
+people: [1, 7, 17, 18, 19, 37]
 ---
 
 MiniWeather Station is a solar-powered IoT weather monitoring system designed to help disaster-prone communities monitor local weather conditions and identify unusual weather patterns.
