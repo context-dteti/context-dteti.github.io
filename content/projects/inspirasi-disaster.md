@@ -32,14 +32,12 @@ The broader research workflow is to transcribe spoken content with ASR, extract 
 
 ## How the Proof of Concept Works
 
-The workflow starts with a community observation and the place where it was heard:
+The workflow uses two inputs: a local-wisdom claim and the place where it was heard.
 
 ```mermaid
-flowchart TD
-    A[Enter local wisdom heard in the community] --> B[Add where it was heard]
-    B --> C[Find relevant scientific publications]
-    C --> D[Compare the observation with the evidence]
-    D --> E[Show an assessment and references]
+flowchart LR
+    A[Local wisdom + where heard] --> B[Scientific publications]
+    B --> C[Assessment + references]
 ```
 
 The location provides context for the claim being assessed. When available, a location-based hazard index can provide additional context; it does not by itself confirm the local wisdom. Processing speech and YouTube videos remains a research direction rather than a feature of the current proof of concept.
