@@ -1,21 +1,45 @@
 ---
-name: "INSPIRASI Project: Disaster"
-shortDesc: An intelligent sensor-based platform for real-time disaster prediction and early warning systems using multimodal sensing.
+name: "AI-enabled Local Wisdom Extractor"
+shortDesc: Exploring AI-based extraction and validation of local wisdom from Indonesian digital content to support disaster mitigation.
 videoUrl:
-tags: [Disaster Management, Sensing, Machine Learning]
-funder: ""
-categories: [Disaster Management, Sensing]
+tags: [Disaster Management, Local Wisdom, Artificial Intelligence, NLP]
+funder: "LPDP — Riset Inovatif Produktif Mandatori 2024"
+categories: [Disaster Management, Artificial Intelligence]
 people: [1, 31, 32, 33, 34, 35]
 ---
 
-The INSPIRASI (Intelligent Sensor Platform for Indonesian Risk Assessment and Safety Infrastructure) project addresses Indonesia's critical need for robust, low-cost disaster early warning systems.
+The AI-enabled Local Wisdom Extractor project explores how artificial intelligence can help document local wisdom relevant to disaster mitigation in Indonesia. Community knowledge is shared through stories and digital media, but much of it has not been systematically documented for use in data-informed mitigation strategies.
 
-The platform fuses data from heterogeneous sensor networks — including seismometers, rain gauges, tilt sensors, and soil moisture probes — with satellite imagery and social media signals to build real-time risk models for landslides, floods, and volcanic activity.
+This project is funded by **LPDP** under the **Riset Inovatif Produktif Mandatori 2024** scheme, with **Prof. Lukito Edi Nugroho** as the person in charge (PIC).
 
-## Core Approach
+## Research Approach
 
-At its core, the system employs an ensemble of machine learning models trained on historical disaster events across the Indonesian archipelago, achieving prediction lead times of **30–120 minutes** for landslide events.
+The proposed **AI-enabled Local Wisdom Extractor** investigates disaster-related YouTube videos as a source of community knowledge. Automatic speech recognition (ASR) converts Indonesian-language audio into text, while natural language processing (NLP) helps identify and organize relevant local practices and observations.
 
-## Deployment
+The research considers improving ASR for regional and disaster-related terms. Extracted knowledge would be validated with disaster experts, anthropologists, and local communities to assess its accuracy, relevance, and social context.
 
-The platform has been deployed in pilot communities in **Central Java** and **Yogyakarta**.
+## Related Direction
+
+A related concept, the **Natural Disaster Local Wisdom Generator**, uses multi-query retrieval and retrieval-augmented generation (RAG) to find relevant knowledge in a curated collection of local-wisdom data. Proposed inputs include user questions, Indonesian speech transcripts, and YouTube videos.
+
+## Try the Proof of Concept
+
+Try the [LocalWisdom proof of concept](https://wisdom.context.my.id/) by entering a question about local knowledge or a disaster-related event and selecting **Analyze**. The current interface accepts a text query and displays the analysis result below the form when one is available.
+
+**Example prompt:** “Ikan menggelepar merupakan pertanda akan terjadinya tsunami.”
+
+The broader research workflow is to transcribe spoken content with ASR, extract relevant local knowledge with NLP, retrieve matching information from a curated collection, and use RAG to support a contextual response. Voice and YouTube video inputs are part of the proposed direction; they are not exposed in the current proof-of-concept interface.
+
+## How the Proof of Concept Works
+
+The proof of concept offers two ways to explore disaster-related information:
+
+```mermaid
+flowchart TD
+    A[Ask a question] --> B[Find local knowledge] --> C[Analysis and references]
+    D[Enter a location and radius] --> E[Check area hazard data] --> F[Area hazard index]
+```
+
+The first path helps users explore documented local knowledge. The separate location path summarizes hazard data for a selected area; it does not search for local wisdom. Processing speech and YouTube videos remains a research direction rather than a feature of the current proof of concept.
+
+This deployment is an exploratory proof of concept; its impact on disaster mitigation has not yet been established in the available project information.

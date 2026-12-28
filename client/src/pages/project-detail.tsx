@@ -1,6 +1,7 @@
 import { useParams, Link } from "wouter";
 import { motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
+import MermaidDiagram from "@/components/mermaid-diagram";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -110,7 +111,17 @@ export default function ProjectDetailPage() {
 
               <div className="bg-white rounded-xl border border-[#dbe4ee] p-5 sm:p-8 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
                 <div className="prose prose-slate max-w-none break-words prose-headings:text-[#0f172a] prose-p:text-[#475569] prose-p:leading-[1.8] prose-li:text-[#475569] prose-strong:text-[#1e293b] prose-h2:text-lg prose-h2:mt-8 prose-h2:mb-3">
-                  <ReactMarkdown>{project.body}</ReactMarkdown>
+                  <ReactMarkdown components={{
+                    pre({ children }) {
+                      return <>{children}</>;
+                    },
+                    code({ className, children, ...props }) {
+                      if (className === "language-mermaid") {
+                        return <MermaidDiagram chart={String(children).trim()} />;
+                      }
+                      return <code className={className} {...props}>{children}</code>;
+                    },
+                  }}>{project.body}</ReactMarkdown>
                 </div>
               </div>
             </motion.div>

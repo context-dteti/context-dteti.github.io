@@ -5,7 +5,7 @@ videoUrl: https://youtu.be/WmDiyjTHqng
 tags: [IoT, Weather, Embedded Systems, Machine Learning]
 funder: ""
 categories: [IoT, Environmental Monitoring]
-people: [1, 7, 17, 18, 19, 37]
+people: [1, 7, 17, 18, 19, 37, 35]
 ---
 
 MiniWeather Station is a solar-powered IoT weather monitoring system designed to help disaster-prone communities monitor local weather conditions and identify unusual weather patterns.
@@ -50,4 +50,4 @@ Further field testing is needed to evaluate sensor performance, power reliabilit
 
 ## Related Project
 
-[INSPIRASI Project: Disaster](/projects/inspirasi-disaster) explores how multiple sensor networks can support disaster prediction and early warning in Indonesia.
+[AI-enabled Local Wisdom Extractor](/projects/inspirasi-disaster) explores how AI can document local knowledge for disaster mitigation in Indonesia.
