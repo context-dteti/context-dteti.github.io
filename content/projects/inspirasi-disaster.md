@@ -1,6 +1,6 @@
 ---
 name: "AI-enabled Local Wisdom Extractor"
-shortDesc: Exploring AI-based extraction and validation of local wisdom from Indonesian digital content to support disaster mitigation.
+shortDesc: Using AI to document disaster-related local wisdom and compare it with evidence from scientific publications.
 videoUrl:
 tags: [Disaster Management, Local Wisdom, Artificial Intelligence, NLP]
 funder: "LPDP — Riset Inovatif Produktif Mandatori 2024"
@@ -20,11 +20,11 @@ The research considers improving ASR for regional and disaster-related terms. Ex
 
 ## Related Direction
 
-A related concept, the **Natural Disaster Local Wisdom Generator**, uses multi-query retrieval and retrieval-augmented generation (RAG) to find relevant knowledge in a curated collection of local-wisdom data. Proposed inputs include user questions, Indonesian speech transcripts, and YouTube videos.
+A related concept, the **Natural Disaster Local Wisdom Generator**, uses multi-query retrieval and retrieval-augmented generation (RAG) to find relevant knowledge in a curated collection of local-wisdom data. Proposed inputs include local-wisdom statements, Indonesian speech transcripts, and YouTube videos.
 
 ## Try the Proof of Concept
 
-Try the [LocalWisdom proof of concept](https://wisdom.context.my.id/) by entering a question about local knowledge or a disaster-related event and selecting **Analyze**. The current interface accepts a text query and displays the analysis result below the form when one is available.
+Try the [LocalWisdom proof of concept](https://wisdom.context.my.id/) by entering a local-wisdom statement heard in a community, then selecting **Analyze**. Add the location where you heard it when the location input is available. The aim is to assess whether scientific publications support the observation, with references shown alongside the analysis.
 
 **Example prompt:** “Ikan menggelepar merupakan pertanda akan terjadinya tsunami.”
 
@@ -32,14 +32,16 @@ The broader research workflow is to transcribe spoken content with ASR, extract 
 
 ## How the Proof of Concept Works
 
-The proof of concept offers two ways to explore disaster-related information:
+The workflow starts with a community observation and the place where it was heard:
 
 ```mermaid
 flowchart TD
-    A[Ask a question] --> B[Find local knowledge] --> C[Analysis and references]
-    D[Enter a location and radius] --> E[Check area hazard data] --> F[Area hazard index]
+    A[Enter local wisdom heard in the community] --> B[Add where it was heard]
+    B --> C[Find relevant scientific publications]
+    C --> D[Compare the observation with the evidence]
+    D --> E[Show an assessment and references]
 ```
 
-The first path helps users explore documented local knowledge. The separate location path summarizes hazard data for a selected area; it does not search for local wisdom. Processing speech and YouTube videos remains a research direction rather than a feature of the current proof of concept.
+The location provides context for the claim being assessed. When available, a location-based hazard index can provide additional context; it does not by itself confirm the local wisdom. Processing speech and YouTube videos remains a research direction rather than a feature of the current proof of concept.
 
 This deployment is an exploratory proof of concept; its impact on disaster mitigation has not yet been established in the available project information.
